@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Bhanguz - IT Solutions</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- GLOBAL STYLES --- */
+        :root { --primary: #06A3DA; --secondary: #091E3E; --light: #EEF9FF; }
+        body { font-family: 'Rubik', sans-serif; overflow-x: hidden; color: #555; }
+        h1, h2, h3, h4, h5 { font-family: 'Nunito', sans-serif; font-weight: 800; color: var(--secondary); }
+        
+        .section-padding { padding: 80px 0; }
+        .text-primary { color: var(--primary) !important; }
+        .bg-primary { background-color: var(--primary) !important; }
+        .btn-primary { 
+            background: var(--primary); border: none; padding: 12px 35px; border-radius: 50px; 
+            font-weight: 600; text-transform: uppercase; transition: 0.3s; 
+        }
+        .btn-primary:hover { background: var(--secondary); transform: translateY(-3px); box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
+
+        /* NAVBAR */
+        .navbar { background: #fff; box-shadow: 0 2px 15px rgba(0,0,0,0.1); padding: 15px 0; }
+        .navbar-brand { font-size: 30px; font-weight: 900; color: var(--secondary); }
+        .navbar-brand span { color: var(--primary); }
+        .nav-link { font-weight: 700; text-transform: uppercase; color: var(--secondary) !important; margin: 0 10px; font-size: 14px; }
+        .nav-link:hover, .nav-link.active { color: var(--primary) !important; }
+
+        /* --- HERO SECTION (NEW: Royal Purple/Violet Theme) --- */
+        .hero-header { 
+            /* Unique Deep Purple to Pink-Violet Gradient - Very Attractive */
+            background: linear-gradient(135deg, rgba(19, 0, 46, 0.9) 0%, rgba(138, 43, 226, 0.8) 100%), url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1920') center/cover;
+            padding: 200px 0 150px 0; 
+            color: white; 
+            position: relative;
+        }
+        .hero-header h1 { 
+            color: white; 
+            font-size: 4rem; 
+            text-shadow: 0 10px 30px rgba(0,0,0,0.5); 
+            font-weight: 900;
+        }
+        .hero-header p { 
+            color: rgba(255,255,255,0.9); 
+            font-size: 1.3rem; 
+            font-weight: 300;
+        }
+        /* A unique button for the hero section to match the purple theme */
+        .btn-hero {
+            background: #fff; color: #6a11cb; padding: 15px 40px; border-radius: 50px; font-weight: bold; transition: 0.3s;
+        }
+        .btn-hero:hover { background: #000; color: #fff; }
+
+        /* --- 19 YEARS EXPERIENCE (NEW: Hot Orange/Red Theme) --- */
+        .exp-section {
+            /* Energetic Orange/Red Gradient - Stands out completely from the blue */
+            background: linear-gradient(45deg, #FF416C 0%, #FF4B2B 100%);
+            padding: 100px 0;
+            color: white;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        /* Glassmorphism Box for stats */
+        .exp-box {
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 40px 20px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s;
+        }
+        .exp-box:hover { transform: translateY(-10px); background: rgba(255, 255, 255, 0.25); }
+        .exp-number { font-size: 4.5rem; font-weight: 900; margin-bottom: 5px; color: #fff; text-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+        .exp-text { font-size: 1.2rem; text-transform: uppercase; letter-spacing: 2px; font-weight: 700; }
+
+        /* VIDEO SECTION STYLE */
+        .video-box { position: relative; border-radius: 15px; overflow: hidden; margin-bottom: 30px; box-shadow: 0 5px 15px rgba(0,0,0,0.2); cursor: pointer; height: 250px; }
+        .video-box img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+        .video-box:hover img { transform: scale(1.05); }
+        .video-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.3); display: flex; flex-direction: column; align-items: center; justify-content: center; transition: 0.3s; }
+        .video-box:hover .video-overlay { background: rgba(0,0,0,0.5); }
+        .play-btn { width: 60px; height: 60px; background: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--primary); font-size: 20px; animation: pulse 2s infinite; }
+        @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7); } 70% { box-shadow: 0 0 0 20px rgba(255, 255, 255, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); } }
+
+        /* TIMELINE (JOURNEY) STYLE */
+        .timeline { position: relative; max-width: 1000px; margin: 0 auto; }
+        .timeline::after { content: ''; position: absolute; width: 4px; background-color: var(--primary); top: 0; bottom: 0; left: 50%; margin-left: -2px; }
+        .timeline-container { padding: 10px 40px; position: relative; background-color: inherit; width: 50%; }
+        .timeline-container::after { content: ''; position: absolute; width: 20px; height: 20px; right: -10px; background-color: white; border: 4px solid var(--primary); top: 15px; border-radius: 50%; z-index: 1; }
+        .timeline-left { left: 0; }
+        .timeline-right { left: 50%; }
+        .timeline-right::after { left: -10px; }
+        .timeline-content { padding: 20px 30px; background-color: white; border-radius: 6px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        @media screen and (max-width: 600px) {
+            .timeline::after { left: 31px; }
+            .timeline-container { width: 100%; padding-left: 70px; padding-right: 25px; }
+            .timeline-container::after { left: 21px; }
+            .timeline-right { left: 0%; }
+        }
+
+        /* SERVICES */
+        .service-box { background: #fff; padding: 30px; border-radius: 10px; box-shadow: 0 5px 20px rgba(0,0,0,0.05); text-align: center; transition: 0.3s; border: 1px solid #eee; height: 100%; }
+        .service-box:hover { background: var(--primary); color: white; transform: translateY(-10px); }
+        .service-box:hover h4, .service-box:hover i, .service-box:hover p { color: white; }
+        .service-box i { color: var(--primary); font-size: 40px; margin-bottom: 20px; }
+
+        /* PORTFOLIO */
+        .portfolio-item { position: relative; overflow: hidden; border-radius: 10px; margin-bottom: 30px; height: 250px; }
+        .portfolio-item img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+        .portfolio-item:hover img { transform: scale(1.1); }
+        .portfolio-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(9,30,62,0.85); display: flex; align-items: center; justify-content: center; opacity: 0; transition: 0.5s; }
+        .portfolio-item:hover .portfolio-overlay { opacity: 1; }
+
+        /* FOOTER */
+        .footer-talk { background: #0b1c39; color: white; padding: 70px 0 30px; position: relative; }
+        .social-circle { width: 45px; height: 45px; background: rgba(255,255,255,0.1); display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; margin: 0 5px; color: white; transition: 0.3s; text-decoration: none; }
+        .social-circle:hover { background: var(--primary); transform: scale(1.1); }
+    </style>
+</head>
+<body data-bs-spy="scroll" data-bs-target="#navbar" data-bs-offset="80">
+
+    <nav class="navbar navbar-expand-lg sticky-top" id="navbar">
+        <div class="container">
+            <a href="#home" class="navbar-brand">BHAN<span>GUZ</span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navContent"><span class="navbar-toggler-icon"></span></button>
+            <div class="collapse navbar-collapse" id="navContent">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a href="#home" class="nav-link active">Home</a></li>
+                    <li class="nav-item"><a href="#journey" class="nav-link">Journey</a></li>
+                    <li class="nav-item"><a href="#about" class="nav-link">About</a></li>
+                    <li class="nav-item"><a href="#services" class="nav-link">Services</a></li>
+                    <li class="nav-item"><a href="#portfolio" class="nav-link">Portfolio</a></li>
+                    <li class="nav-item"><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+                <a href="#contact" class="btn btn-primary ms-3">Let's Talk</a>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="hero-header">
+        <div class="container text-center">
+            <div data-aos="zoom-in">
+                <h5 class="text-uppercase mb-3" style="letter-spacing: 3px; color: #ffeb3b;">Welcome to the Future</h5>
+                <h1 class="display-2 mb-4">Grow Your Business<br>With Next-Gen Tech</h1>
+                <p class="mb-5">We provide Web Development, App Design, and Digital Marketing services globally.</p>
+                <a href="#contact" class="btn btn-hero py-3 px-5 me-3">Get Started</a>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-padding bg-light">
+        <div class="container">
+            <div class="section-title text-center mb-5" data-aos="fade-up">
+                <h5 class="text-primary">Showcase</h5>
+                <h1>Watch Our Projects in Action</h1>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="video-box">
+                        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800" alt="Video">
+                        <div class="video-overlay"><div class="play-btn"><i class="fas fa-play"></i></div><h5 class="text-white mt-3">Team Demo</h5></div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="video-box">
+                        <img src="https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=600" alt="Video">
+                        <div class="video-overlay"><div class="play-btn"><i class="fas fa-play"></i></div><h5 class="text-white mt-3">Branding</h5></div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="video-box">
+                        <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=800" alt="Video">
+                        <div class="video-overlay"><div class="play-btn"><i class="fas fa-play"></i></div><h5 class="text-white mt-3">Strategy</h5></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="journey" class="section-padding">
+        <div class="container">
+            <div class="section-title text-center mb-5" data-aos="fade-up">
+                <h5 class="text-primary">History</h5>
+                <h1>Our Journey</h1>
+            </div>
+            <div class="timeline">
+                <div class="timeline-container timeline-left" data-aos="fade-right">
+                    <div class="timeline-content">
+                        <h3 class="text-primary">2004</h3>
+                        <h4>Inception</h4><p>Started as a small design studio.</p>
+                    </div>
+                </div>
+                <div class="timeline-container timeline-right" data-aos="fade-left">
+                    <div class="timeline-content">
+                        <h3 class="text-primary">2015</h3>
+                        <h4>Global Expansion</h4><p>Opened offices in 3 new countries.</p>
+                    </div>
+                </div>
+                <div class="timeline-container timeline-left" data-aos="fade-right">
+                    <div class="timeline-content">
+                        <h3 class="text-primary">2024</h3>
+                        <h4>Industry Leader</h4><p>Over 500+ successful projects delivered.</p>
+                    </div>
+                </div>
+                <div class="timeline-container timeline-right" data-aos="fade-left">
+                    <div class="timeline-content">
+                        <h3 class="text-primary">2025</h3>
+                        <h4>AI Integration</h4><p>Launching Next-Gen AI Solutions.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="exp-section">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4" data-aos="zoom-in">
+                    <div class="exp-box">
+                        <div class="exp-number counter" data-target="19">0</div>
+                        <div class="exp-text">Years Experience</div>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="exp-box">
+                        <div class="exp-number counter" data-target="500">0</div>
+                        <div class="exp-text">Projects Done</div>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="exp-box">
+                        <div class="exp-number counter" data-target="50">0</div>
+                        <div class="exp-text">Team Members</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section id="about" class="section-padding">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=800" class="img-fluid rounded shadow" alt="About">
+                </div>
+                <div class="col-lg-6 ps-lg-5 mt-4 mt-lg-0" data-aos="fade-left">
+                    <h5 class="text-primary text-uppercase">About Us</h5>
+                    <h1 class="mb-4">The Way to Progress</h1>
+                    <p class="mb-4">We combine strategy, design, and technology to build brands that matter.</p>
+                    
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between"><strong>Web Development</strong><span>95%</span></div>
+                        <div class="progress" style="height:8px"><div class="progress-bar bg-primary" style="width: 95%"></div></div>
+                    </div>
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between"><strong>Web Designer</strong><span>90%</span></div>
+                        <div class="progress" style="height:8px"><div class="progress-bar bg-primary" style="width: 90%"></div></div>
+                    </div>
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between"><strong>IT Solution</strong><span>98%</span></div>
+                        <div class="progress" style="height:8px"><div class="progress-bar bg-primary" style="width: 98%"></div></div>
+                    </div>
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between"><strong>Digital Strategy</strong><span>85%</span></div>
+                        <div class="progress" style="height:8px"><div class="progress-bar bg-primary" style="width: 85%"></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="section-padding bg-light">
+        <div class="container">
+            <div class="section-title text-center mb-5" data-aos="fade-up">
+                <h5 class="text-primary">What We Do</h5>
+                <h1>Our Services</h1>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="service-box">
+                        <i class="fas fa-laptop-code"></i>
+                        <h4>Web Development</h4><p>Custom websites tailored to your needs.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="service-box">
+                        <i class="fab fa-android"></i>
+                        <h4>App Development</h4><p>Android & iOS apps for startups.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="service-box">
+                        <i class="fas fa-chart-line"></i>
+                        <h4>Digital Marketing</h4><p>SEO & Social Media strategies.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
+                    <div class="service-box">
+                        <i class="fas fa-cloud"></i>
+                        <h4>Cloud Solutions</h4><p>Secure cloud hosting and management.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="500">
+                    <div class="service-box">
+                        <i class="fas fa-database"></i>
+                        <h4>Data Analysis</h4><p>Turn data into business insights.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="600">
+                    <div class="service-box">
+                        <i class="fas fa-user-tie"></i>
+                        <h4>IT Consultancy</h4><p>Expert advice for digital transformation.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio" class="section-padding">
+        <div class="container">
+            <div class="section-title text-center mb-5" data-aos="fade-up">
+                <h5 class="text-primary">Portfolio</h5>
+                <h1>Our Amazing Work</h1>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6" data-aos="zoom-in"><div class="portfolio-item"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600" alt=""><div class="portfolio-overlay"><h4 class="text-white">Finance App</h4></div></div></div>
+                <div class="col-lg-4 col-md-6" data-aos="zoom-in"><div class="portfolio-item"><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600" alt=""><div class="portfolio-overlay"><h4 class="text-white">Analytics</h4></div></div></div>
+                <div class="col-lg-4 col-md-6" data-aos="zoom-in"><div class="portfolio-item"><img src="https://images.unsplash.com/photo-1526498460520-4c246339dccb?w=600" alt=""><div class="portfolio-overlay"><h4 class="text-white">Mobile UI</h4></div></div></div>
+                <div class="col-lg-4 col-md-6" data-aos="zoom-in"><div class="portfolio-item"><img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=600" alt=""><div class="portfolio-overlay"><h4 class="text-white">E-Commerce</h4></div></div></div>
+                <div class="col-lg-4 col-md-6" data-aos="zoom-in"><div class="portfolio-item"><img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?w=600" alt=""><div class="portfolio-overlay"><h4 class="text-white">Marketing</h4></div></div></div>
+                <div class="col-lg-4 col-md-6" data-aos="zoom-in"><div class="portfolio-item"><img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=600" alt=""><div class="portfolio-overlay"><h4 class="text-white">Cloud Sec</h4></div></div></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section-padding bg-light">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4" data-aos="fade-right">
+                    <h5 class="text-primary text-uppercase">Contact Us</h5>
+                    <h1>Get In Touch</h1>
+                    <p class="mb-4">Have a project in mind? We are here to help you grow.</p>
+                    <div class="d-flex mb-3"><i class="fas fa-map-marker-alt text-primary me-3 mt-1"></i><div><strong>Location:</strong> Sector 82, Mohali</div></div>
+                    <div class="d-flex mb-3"><i class="fas fa-phone-alt text-primary me-3 mt-1"></i><div><strong>Phone:</strong> +91 946 543 4150</div></div>
+                    <div class="d-flex mb-3"><i class="fas fa-envelope text-primary me-3 mt-1"></i><div><strong>Email:</strong> sales@bhanguz.com</div></div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <form class="bg-white p-4 rounded shadow">
+                        <div class="row g-3">
+                            <div class="col-md-6"><input type="text" class="form-control" placeholder="Name"></div>
+                            <div class="col-md-6"><input type="email" class="form-control" placeholder="Email"></div>
+                            <div class="col-12"><input type="text" class="form-control" placeholder="Subject"></div>
+                            <div class="col-12"><textarea rows="4" class="form-control" placeholder="Message"></textarea></div>
+                            <div class="col-12"><button class="btn btn-primary w-100">Send Message</button></div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer-talk">
+        <div class="container text-center">
+            <div class="mb-3" style="font-size:35px; font-weight:900;">BHAN<span>GUZ</span></div>
+            <h2 class="text-white mb-4">Let's Talk</h2>
+            <p class="text-white-50 mb-4">Ready to start your next project with us?</p>
+            <div class="mb-4">
+                <a href="#" class="social-circle"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="social-circle"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="social-circle"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-circle"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+            <div class="border-top border-secondary pt-4">
+                <p class="m-0 small opacity-75">© 2024 Bhanguz. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+
+        // Counter Animation
+        const counters = document.querySelectorAll('.counter');
+        const speed = 200; 
+
+        const animateCounters = () => {
+            counters.forEach(counter => {
+                const updateCount = () => {
+                    const target = +counter.getAttribute('data-target');
+                    const count = +counter.innerText;
+                    const inc = target / speed;
+
+                    if (count < target) {
+                        counter.innerText = Math.ceil(count + inc);
+                        setTimeout(updateCount, 15);
+                    } else {
+                        counter.innerText = target + "+"; 
+                    }
+                };
+                updateCount();
+            });
+        };
+
+        // Trigger animation when section is in view
+        let counted = false;
+        window.addEventListener('scroll', () => {
+            const expSection = document.querySelector('.exp-section');
+            if(window.scrollY + window.innerHeight > expSection.offsetTop && !counted){
+                animateCounters();
+                counted = true;
+            }
+        });
+        
+        // Mobile Nav Close
+        const navLinks = document.querySelectorAll('.nav-link');
+        const menuToggle = document.getElementById('navContent');
+        const bsCollapse = new bootstrap.Collapse(menuToggle, {toggle:false});
+        navLinks.forEach((l) => {
+            l.addEventListener('click', () => { if(window.innerWidth < 992){ bsCollapse.toggle() } })
+        });
+    </script>
+</body>
+</html>
